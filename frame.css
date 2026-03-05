@@ -1,0 +1,342 @@
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:     #C9A84C;
+    --gold-lt:  #E8C97A;
+    --gold-dk:  #8B6914;
+    --brown:    #3D2B1A;
+    --cream:    #F5EDD8;
+    --red:      #8B1A1A;
+    --green:    #1A5C2A;
+    --screen-bg:#0A0806;
+  }
+
+  body {
+    background: #1A110A;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+
+  /* Page header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    color: var(--gold);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .page-header p {
+    color: #8A7055;
+    font-size: 16px;
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FRAME SCENE ── */
+  .scene {
+    perspective: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+
+  /* Outer decorative frame — wood/metal look */
+  .frame-outer {
+    position: relative;
+    padding: 28px;
+    background:
+      linear-gradient(135deg, #7B5B2A 0%, #C49A45 20%, #7B5B2A 40%, #B88B3A 60%, #7B5B2A 80%, #C49A45 100%);
+    border-radius: 6px;
+    box-shadow:
+      0 0 0 2px #3D2B1A,
+      0 0 0 4px #C9A84C,
+      0 0 0 6px #3D2B1A,
+      0 30px 80px rgba(0,0,0,0.8),
+      0 10px 30px rgba(0,0,0,0.6);
+    max-width: 700px;
+    width: 100%;
+    animation: gentle-float 6s ease-in-out infinite;
+  }
+
+  @keyframes gentle-float {
+    0%, 100% { transform: translateY(0px) rotateX(2deg); }
+    50%       { transform: translateY(-8px) rotateX(2deg); }
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: var(--gold-dk);
+    border-style: solid;
+    z-index: 10;
+  }
+  .corner.tl { top: 8px;  left: 8px;  border-width: 3px 0 0 3px; }
+  .corner.tr { top: 8px;  right: 8px; border-width: 3px 3px 0 0; }
+  .corner.bl { bottom: 8px; left: 8px;  border-width: 0 0 3px 3px; }
+  .corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+  /* Inner bezel */
+  .frame-inner {
+    position: relative;
+    background: #000;
+    border: 3px solid #2A1E10;
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  /* ── SCREEN / DISPLAY AREA ── */
+  .screen {
+    width: 100%; height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: var(--screen-bg);
+  }
+
+  /* Simulated photo — gradient landscape */
+  .photo-layer {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, #1A3A6A 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, #3A1A0A 0%, transparent 50%),
+      linear-gradient(180deg,
+        #0A1628 0%, #1B3A5C 25%,
+        #C87941 50%, #8B3A12 70%,
+        #1A1208 100%
+      );
+    transition: background 1.5s ease;
+  }
+
+  /* Stylized scenery on the photo */
+  .photo-layer::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 50% 40%, rgba(255,200,80,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 50% 38%, rgba(255,220,100,0.4) 0%, transparent 5%);
+    /* sun glow */
+  }
+  .photo-layer::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+  }
+
+  /* Mountains silhouette */
+  .mountains {
+    position: absolute;
+    bottom: 28%; left: 0; right: 0;
+    height: 20%;
+    background: linear-gradient(180deg, transparent 0%, #0A1A0A 100%);
+    clip-path: polygon(0% 100%, 0% 60%, 8% 30%, 15% 55%, 22% 20%, 30% 50%, 38% 15%, 46% 45%, 54% 10%, 62% 40%, 70% 18%, 78% 48%, 85% 22%, 92% 52%, 100% 35%, 100% 100%);
+    opacity: 0.85;
+  }
+
+  /* Ground */
+  .ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 30%;
+    background: linear-gradient(180deg, #1A1208, #0A0806);
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 5%,  rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 8%,  rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 12%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 18%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(2px 2px at 60% 6%,  rgba(255,255,200,0.9) 0%, transparent 100%);
+  }
+
+  /* ── DATE OVERLAY BADGE ── */
+  .date-badge {
+    position: absolute;
+    bottom: 18px; left: 18px;
+    background: rgba(10, 6, 2, 0.78);
+    border: 1px solid rgba(201, 168, 76, 0.5);
+    border-radius: 8px;
+    padding: 10px 16px;
+    backdrop-filter: blur(8px);
+    z-index: 20;
+  }
+  .date-amharic {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(18px, 3.5vw, 28px);
+    color: var(--cream);
+    line-height: 1.2;
+  }
+  .date-english {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(10px, 1.8vw, 14px);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* Countdown badge */
+  .midnight-badge {
+    position: absolute;
+    bottom: 18px; right: 18px;
+    background: rgba(10, 6, 2, 0.72);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    text-align: right;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  .midnight-label {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    color: #8A7055;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+  }
+  .midnight-time {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 2vw, 16px);
+    color: var(--gold-lt);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* Cross watermark */
+  .cross-mark {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: rgba(201,168,76,0.35);
+    z-index: 10;
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+  }
+
+  /* Screen scan-line texture */
+  .scanlines {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* ── FRAME BASE / STAND ── */
+  .frame-base {
+    width: 40%;
+    height: 14px;
+    background: linear-gradient(180deg, #8B6914, #3D2B1A);
+    margin: 0 auto;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .frame-base::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    width: 60%; height: 20px;
+    background: linear-gradient(180deg, #3D2B1A, transparent);
+    border-radius: 0 0 50% 50%;
+  }
+
+  /* ── SPECS SECTION ── */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 700px;
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  .spec-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .spec-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .spec-card ul {
+    list-style: none;
+  }
+  .spec-card ul li {
+    font-size: 14px;
+    color: #C8B89A;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .spec-card ul li:last-child { border: none; }
+  .spec-card ul li::before {
+    content: '— ';
+    color: var(--gold-dk);
+  }
+
+  /* Month indicator strip */
+  .month-strip {
+    max-width: 700px; width: 100%;
+    margin-top: 28px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .month-chip {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    color: #8A7055;
+    border: 1px solid rgba(201,168,76,0.15);
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .month-chip.active {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-lt);
+    border-color: var(--gold);
+  }
+
+  .caption {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #6A5A42;
+    text-align: center;
+    margin-top: 16px;
+    letter-spacing: 0.05em;
+  }
+  

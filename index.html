@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta http-equiv="refresh" content="10: url=frame-design.html">
+<title>Geez Calendar Frame — Design Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;700&family=Cormorant+Garamond:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="frame.css">
+<style>
+ 
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Geez Calendar Picture Frame</h1>
+  <p>Design Mockup · Ethiopian Calendar · Changes Daily at Midnight</p>
+</header>
+
+<!-- ── FRAME ── -->
+<div class="scene">
+  <div>
+    <!-- Outer frame -->
+    <div class="frame-outer">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <!-- Screen -->
+      <div class="frame-inner">
+        <div class="screen">
+          <div class="stars"></div>
+          <div class="photo-layer" id="photoLayer"></div>
+          <div class="mountains"></div>
+          <div class="ground"></div>
+          <div class="cross-mark">✞</div>
+
+          <!-- Date badge -->
+          <div class="date-badge">
+            <div class="date-amharic" id="dateAmharic">—</div>
+            <div class="date-english" id="dateEnglish">—</div>
+          </div>
+
+          <!-- Countdown -->
+          <div class="midnight-badge">
+            <span class="midnight-label">Next Image In</span>
+            <div class="midnight-time" id="countdown">—</div>
+          </div>
+
+          <div class="scanlines"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stand base -->
+    <div class="frame-base"></div>
+  </div>
+</div>
+
+<!-- Month strip -->
+<div class="month-strip" id="monthStrip"></div>
+
+<p class="caption">Each day shows one unique photograph. Image changes automatically at midnight, following the Geez calendar.</p>
+
+<!-- Specs -->
+<div class="specs-grid">
+  <div class="spec-card">
+    <h3>Hardware</h3>
+    <ul>
+      <li>Raspberry Pi Zero 2 W (or Pi 4)</li>
+      <li>Any HDMI screen ≥ A4 size</li>
+      <li>SD card 16GB+ for images</li>
+      <li>Standard 5V power adapter</li>
+    </ul>
+  </div>
+  <div class="spec-card">
+    <h3>Software</h3>
+    <ul>
+      <li>Python 3 + pygame + PIL</li>
+      <li>Geez calendar converter built-in</li>
+      <li>Auto-starts on power (no setup)</li>
+      <li>No WiFi · No touch · No cloud</li>
+    </ul>
+  </div>
+  <div class="spec-card">
+    <h3>Images</h3>
+    <ul>
+      <li>1 image per day (365 + 6 Pagume)</li>
+      <li>Named: month_01_day_01.jpg</li>
+      <li>Scales to fill any screen size</li>
+      <li>Supports JPG and PNG</li>
+    </ul>
+  </div>
+</div>
+
+<script src="frame.js"></script>
+</body>
+</html>
